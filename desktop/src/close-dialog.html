@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>关闭 SnowLuma</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;" />
+    <style>
+      :root {
+        --surface: #ffffff;
+        --text: #1f2430;
+        --muted: #6b7280;
+        --border: rgba(15, 23, 42, 0.14);
+        --hover: rgba(15, 23, 42, 0.05);
+        --accent: #8561bd;
+        --danger: #c0392b;
+        --radius: 14px;
+      }
+
+      html[data-theme='dark'] {
+        --surface: #141824;
+        --text: #e8eaf2;
+        --muted: #98a0b3;
+        --border: rgba(255, 255, 255, 0.1);
+        --hover: rgba(255, 255, 255, 0.06);
+        --danger: #e07a6c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+      }
+
+      html {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      body {
+        background: var(--surface);
+        color: var(--text);
+        font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        font-size: 13px;
+        line-height: 1.6;
+        -webkit-user-select: none;
+        user-select: none;
+        cursor: default;
+        overflow: hidden;
+        padding: 20px 22px 18px;
+        /* 白底压在浅色页面上会糊在一起：用内描边 + 一点点内阴影把边界立起来 */
+        outline: 1px solid var(--border);
+        outline-offset: -1px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);      }
+
+      html[data-theme='dark'] body {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+
+      .head {
+        -webkit-app-region: drag;
+      }
+
+      .title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .desc {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.65;
+      }
+
+      .note {
+        margin: 6px 0 0;
+        color: var(--danger);
+        font-size: 12px;
+      }
+
+      .remember {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 12.5px;
+        cursor: pointer;
+        width: fit-content;
+      }
+
+      .remember input {
+        width: 15px;
+        height: 15px;
+        accent-color: var(--accent);
+        cursor: pointer;
+        margin: 0;
+      }
+
+      .actions {
+        margin: 18px 0 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        -webkit-app-region: no-drag;
+      }
+
+      .spacer {
+        flex: 1;
+      }
+
+      button {
+        font: inherit;
+        font-size: 12.5px;
+        border-radius: 9px;
+        border: 1px solid transparent;
+        padding: 7px 14px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        white-space: nowrap;
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .ghost {
+        background: transparent;
+        border-color: var(--border);
+        color: var(--text);
+      }
+
+      .ghost:hover {
+        background: var(--hover);
+      }
+
+      .danger {
+        background: transparent;
+        border-color: transparent;
+        color: var(--danger);
+      }
+
+      .danger:hover {
+        background: color-mix(in oklab, var(--danger) 12%, transparent);
+      }
+
+      .primary {
+        background: var(--accent);
+        color: #fff;
+        border-color: transparent;
+        font-weight: 600;
+      }
+
+      .primary:hover {
+        filter: brightness(1.06);
+      }
+
+      .primary:active {
+        filter: brightness(0.95);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="head">
+      <h1 class="title">关闭 SnowLuma</h1>
+      <p class="desc">
+        隐藏到托盘后，机器人仍在后台运行；也可以连它一起停止。
+      </p>
+      <p class="note" id="note" hidden></p>
+    </div>
+
+    <label class="remember">
+      <input type="checkbox" id="remember" />
+      <span>记住我的选择</span>
+    </label>
+
+    <div class="actions">
+      <button type="button" class="danger" id="stop">停止并退出</button>
+      <div class="spacer"></div>
+      <button type="button" class="ghost" id="cancel">取消</button>
+      <button type="button" class="primary" id="hide">隐藏到托盘</button>
+    </div>
+
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var id = q.get('id') || '';
+        var theme = q.get('theme') === 'dark' ? 'dark' : 'light';
+        var accent = q.get('accent') || '#8561bd';
+        var external = q.get('external') === '1';
+
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.style.setProperty('--accent', accent);
+
+        if (external) {
+          var note = document.getElementById('note');
+          note.hidden = false;
+          note.textContent = '当前机器人由外部启动，停止它可能中断正在执行的任务。';
+        }
+
+        function submit(action) {
+          var remember = document.getElementById('remember').checked;
+          if (window.closeDialog && typeof window.closeDialog.choose === 'function') {
+            window.closeDialog.choose(action, remember);
+          }
+        }
+
+        document.getElementById('hide').addEventListener('click', function () {
+          submit('hide');
+        });
+        document.getElementById('stop').addEventListener('click', function () {
+          submit('stop');
+        });
+        document.getElementById('cancel').addEventListener('click', function () {
+          submit('cancel');
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            submit('cancel');
+            return;
+          }
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            submit('hide');
+          }
+        });
+
+        // 先量高度并通知主进程收紧窗口（不自动聚焦按钮：那会带出一圈焦点框，且会把标题顶出可视区）
+        requestAnimationFrame(function () {
+          try {
+            var h = Math.ceil(document.body.getBoundingClientRect().height);
+            if (window.closeDialog && typeof window.closeDialog.resize === 'function') {
+              window.closeDialog.resize(h);
+            }
+          } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>SnowLuma · 连接失败</title>
+<style>
+  :root {
+    --bg-top: #1b1c2c;
+    --bg-bottom: #12131f;
+    --accent: #a083c4;
+    --warn: #e0a35c;
+    --text: #e8e6f0;
+    --muted: #8b8fa3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(110% 70% at 50% -12%, rgba(160, 131, 196, 0.14), rgba(160, 131, 196, 0) 62%),
+      radial-gradient(80% 60% at 50% 118%, rgba(224, 163, 92, 0.07), rgba(224, 163, 92, 0) 66%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    user-drag: none;
+    cursor: default;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 46%, rgba(0, 0, 0, 0) 0%, rgba(9, 10, 17, 0.55) 100%);
+    pointer-events: none;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    width: min(404px, calc(100vw - 48px));
+    padding: 44px 40px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.058) 0%, rgba(255, 255, 255, 0.018) 100%);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.06) inset,
+      0 28px 64px -20px rgba(0, 0, 0, 0.72),
+      0 2px 8px rgba(0, 0, 0, 0.24);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    animation: card-in 380ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18%;
+    right: 18%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(224, 163, 92, 0), rgba(240, 205, 160, 0.55), rgba(224, 163, 92, 0));
+    pointer-events: none;
+  }
+
+  .mark {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 24px;
+  }
+
+  .mark::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224, 163, 92, 0.16), rgba(224, 163, 92, 0) 70%);
+    pointer-events: none;
+  }
+
+  .mark svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    -webkit-user-drag: none;
+    user-drag: none;
+  }
+
+  h1 {
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    color: var(--text);
+  }
+
+  #reason {
+    margin-top: 10px;
+    display: inline-block;
+    max-width: 100%;
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.035);
+    font-size: 13px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .hint {
+    margin-top: 22px;
+    padding-top: 18px;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 12px;
+    line-height: 1.75;
+    color: #70758a;
+  }
+
+  .hint em {
+    font-style: normal;
+    color: #9a9fb2;
+  }
+
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 72 72" fill="none">
+        <circle cx="36" cy="36" r="35" fill="#e0a35c" fill-opacity="0.09"/>
+        <circle cx="36" cy="36" r="35" stroke="#e0a35c" stroke-opacity="0.26"/>
+        <path d="M36 22.4 53.1 50.4a2.7 2.7 0 0 1-2.3 4.1H21.2a2.7 2.7 0 0 1-2.3-4.1L36 22.4Z"
+              stroke="#e0a35c" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M36 33.2v8.4" stroke="#e0a35c" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="36" cy="46.8" r="1.75" fill="#e0a35c"/>
+      </svg>
+    </div>
+
+    <h1>连不上 SnowLuma 服务</h1>
+    <p id="reason">robot 进程可能未启动</p>
+
+    <p class="hint">
+      可在托盘菜单选择<em>『重启机器人』</em>，或检查日志目录
+    </p>
+  </main>
+</body>
+</html>

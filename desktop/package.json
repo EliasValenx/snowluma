@@ -1,0 +1,19 @@
+{
+  "name": "snowluma-desktop",
+  "productName": "SnowLuma Desktop",
+  "version": "2.4.3",
+  "description": "SnowLuma 桌面客户端（Electron 壳）",
+  "author": "SnowLuma Desktop contributors",
+  "license": "UNLICENSED",
+  "main": "src/main.js",
+  "scripts": {
+    "smoke": "node scripts/smoke.mjs",
+    "icon": "node build/make-icon.mjs",
+    "build": "node build/build.mjs",
+    "install-app": "node build/install.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.1.0",
+    "@electron/packager": "^18.3.6"
+  }
+}

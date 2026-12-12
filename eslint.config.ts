@@ -43,6 +43,20 @@ export default defineConfig([
         },
     },
     {
+        files: ['desktop/**/*.js'],
+        languageOptions: {
+            sourceType: 'commonjs',
+            parserOptions: {
+                ecmaFeatures: { globalReturn: true },
+            },
+            globals: {
+                ...globals.es2023,
+                ...globals.node,
+                ...globals.browser,
+            },
+        },
+    },
+    {
         files: ['**/*.{ts,tsx}'],
         extends: [tseslint.configs.recommended],
         languageOptions: {

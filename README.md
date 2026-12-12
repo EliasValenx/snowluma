@@ -6,19 +6,19 @@ QQ 客户端的 TypeScript 互操作运行时。<br>
 OneBot v11 · WebUI · SDK · MCP
 
 <p>
-  <a href="https://github.com/SnowLuma/SnowLuma/releases"><img alt="最新版本" src="https://img.shields.io/github/v/release/SnowLuma/SnowLuma?label=release&style=flat-square"></a>
-  <a href="https://github.com/SnowLuma/SnowLuma/actions/workflows/dev-build.yml"><img alt="构建状态" src="https://img.shields.io/github/actions/workflow/status/SnowLuma/SnowLuma/dev-build.yml?branch=dev&style=flat-square&label=build"></a>
+  <a href="https://github.com/EliasValenx/snowluma/releases"><img alt="最新版本" src="https://img.shields.io/github/v/release/EliasValenx/snowluma?label=release&style=flat-square"></a>
+  <a href="https://github.com/EliasValenx/snowluma/actions/workflows/release.yml"><img alt="构建状态" src="https://img.shields.io/github/actions/workflow/status/EliasValenx/snowluma/release.yml?style=flat-square&label=build"></a>
   <a href="https://www.npmjs.com/package/@snowluma/sdk"><img alt="SnowLuma SDK 版本" src="https://img.shields.io/npm/v/%40snowluma%2Fsdk?style=flat-square&label=sdk&color=287fb8"></a>
   <a href="https://www.npmjs.com/package/@snowluma/mcp"><img alt="SnowLuma MCP 版本" src="https://img.shields.io/npm/v/%40snowluma%2Fmcp?style=flat-square&label=mcp&color=7658c7"></a>
   <a href="https://hub.docker.com/r/motricseven7/snowluma"><img alt="Docker 拉取次数" src="https://img.shields.io/docker/pulls/motricseven7/snowluma?style=flat-square&label=docker%20pulls"></a>
-  <a href="https://github.com/SnowLuma/SnowLuma/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/SnowLuma/SnowLuma?style=flat-square"></a>
+  <a href="https://github.com/EliasValenx/snowluma/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/EliasValenx/snowluma?style=flat-square"></a>
 </p>
 
 将 QQ 原生会话转换为 [OneBot v11](https://github.com/botuniverse/onebot-11) 动作与事件，通过 WebSocket、HTTP、WebUI、SDK 和 MCP 提供统一入口。
 
 多账号会话、消息与媒体、连接配置和实时日志，在一个运行时中管理。
 
-**[下载发行版](https://github.com/SnowLuma/SnowLuma/releases)** · **[快速开始](#快速开始)**<br>
+**[下载发行版](https://github.com/EliasValenx/snowluma/releases)** · **[快速开始](#快速开始)**<br>
 [部署指南](https://snowluma.github.io/zh/docs/guide/deploy) · [动作参考](https://snowluma.github.io/zh/docs/api) · [问题反馈](https://github.com/SnowLuma/SnowLuma/issues)
 
 <sub>Windows x64 · Linux x64 / arm64</sub>
@@ -50,7 +50,7 @@ OneBot v11 · WebUI · SDK · MCP
 
 ## 快速开始
 
-1. 从 [Releases](https://github.com/SnowLuma/SnowLuma/releases) 下载对应平台的完整发行包并解压。Lite 版需 Node.js 24+。
+1. 从 [Releases](https://github.com/EliasValenx/snowluma/releases) 下载对应平台的完整发行包并解压。Lite 版需 Node.js 24+。
 2. Windows 运行 `launcher.bat`；Linux 执行：
 
    ```bash

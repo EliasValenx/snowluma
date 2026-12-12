@@ -1,7 +1,7 @@
 {
   "license": "SEE LICENSE IN LICENSE",
   "name": "snowluma-monorepo",
-  "version": "2.4.2",
+  "version": "2.4.3",
   "description": "SnowLuma monorepo workspace (pnpm)",
   "private": true,
   "type": "module",
@@ -30,8 +30,7 @@
     "format:check": "eslint --config eslint.format.config.ts \"**/*.{ts,tsx,mts,cts}\" && prettier --check \"**/*.{ts,tsx,mts,cts}\"",
     "ci": "node tools/ci-check.mjs",
     "start": "node dist/index.mjs",
-    "bump": "node tools/bump-version.mjs",
-    "release": "node tools/release.mjs"
+    "bump": "node tools/bump-version.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

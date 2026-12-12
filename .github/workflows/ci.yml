@@ -84,6 +84,13 @@ jobs:
       - name: Build release inputs
         run: pnpm run build:all
 
+      - name: Build desktop shell
+        working-directory: desktop
+        run: |
+          npm ci
+          npm run smoke
+          npm run build
+
   lint:
     runs-on: ubuntu-latest
     steps:

@@ -28,14 +28,10 @@ The SDK is an ES module package that supports native Node.js imports and bundler
 5. Run `pnpm --filter @snowluma/sdk build`.
 6. Run `pnpm --filter @snowluma/sdk pack --dry-run` to inspect published files.
 
-## Automated npm Publish
+## npm 发布
 
-`.github/workflows/sdk-npm-publish.yml` publishes `@snowluma/sdk` when SDK-related files reach `main`, including the automated `dev` to `main` promotion flow. The publish job uses npm Trusted Publishing with the GitHub Environment named `SnowLuma`; it authenticates through GitHub Actions OIDC and does not require an `NPM_TOKEN` secret.
+本 fork 已移除 npm 自动发布工作流（`sdk-npm-publish.yml` 等）。如需发布到 npm，请自行配置对应工作流与 npm Trusted Publisher。
 
-The one-time npm settings for SDK, UI, and MCP are documented in
-[`.github/npm-trusted-publishing.md`](../../.github/npm-trusted-publishing.md).
-
-If the package version already exists on npm, the workflow skips publishing that run. Bump `packages/sdk/package.json` before merging SDK changes that should create a new npm release.
 
 ## Action Compatibility
 

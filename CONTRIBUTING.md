@@ -238,90 +238,28 @@ Prettier，并按需开启保存时格式化。
 
 ---
 
-## 维护者参考：release & Promote
+## 维护者参考：本 fork 的发版流程
 
-> 以下内容主要写给具备发版权限的维护者。普通贡献者只需要把 PR 提到 `dev`，不需要关心这一节。
+本 fork 是单人维护，**没有** `dev` / `promote-dev-to-main` / `dev-build` / npm 发布工作流。代码直接提交到 `main`，发版靠手动打 tag。
 
-### 分支模型
-
-SnowLuma 使用 **`main` + `dev`** 双分支模型：
-
-- **`dev`** — 日常开发分支。所有功能、修复、文档变更都先进入 `dev`。
-- **`main`** — 发布指针，应与某次 Promote 当时的 `dev` 尖端是**同一个提交**。不要直接 push，也不要往 `main` 开 PR（CI 会拒）。
-- **`native/auto-update-*`** — 由 `SnowLuma Bot` 自动创建的原生产物更新分支（来自 `SnowLumaNative`，不需要手动维护）。
-
-### 把 `main` 指到 `dev`
-
-工作流 `.github/workflows/promote-dev-to-main.yml` 以 `SnowLuma Bot` 身份把 `main` 指到当前 `dev` 尖端，**不再开 merge PR**。`main` 上若有 `dev` 还没有的独有改动，Promote 会失败，需要先把那些改动收回 `dev`。
-
-推到 `dev` 仍会跑 `dev-build.yml`。Promote **不等**那组检查；发版请用下面的 `pnpm release`，它会在本地先跑完整 CI。
-
-#### 1. 提交信息前缀（推荐日常使用）
-
-向 `dev` push 一个提交，提交信息**以**以下任一前缀**开头**即触发（不区分大小写）：
-
-- `[merge]` — 例如 `[merge] fix: hotfix for OneBot mention`
-- `chore(release):` — 例如 `chore(release): v1.7.0`，符合 conventional commits 的发版习惯。**只许用在真正的版本 bump**，不要写进普通 CI / 工具提交。
-
-> 是**前缀**匹配，不是任意位置。`fix: something [merge]` 不会触发，必须把 `[merge]` 写在最前面。
-
-#### 2. 推送 `chore.*` Tag
-
-任何符合 `chore.*` 的 tag（如 `chore.merge-20240509`、`chore.promote-v1.7.0`）被推送时也会触发：
-
-- `chore.*` → 仅触发 `promote-dev-to-main.yml`（把 `main` 指到 `dev`）
-- `v*` → 仅触发 `release.yml`（构建发布产物）
-
-推荐流程：用 `pnpm release`（或先 Promote，再确认 `origin/main` 已等于 `dev` 尖端）之后，在 `main` 上打 `v*` tag。这样 `release.yml` 始终基于当时的 `main` HEAD 构建。
-
-#### 3. 手动触发
-
-打开仓库 Actions 页面 → `Promote Dev to Main` → `Run workflow`。没有 merge 策略选项；跑起来就是一次指针更新。
-
-### 不要给 `main` 套「必须走 PR」
-
-Promote 不通过 PR 更新 `main`。如果给 `main` 打开 **Require a pull request before merging** 或禁止更新引用，Promote 会失效。
-
-可以限制删除 `main`。外来 PR 必须打 `dev`；打到 `main` 的 PR 会被 `main-pr-target-guard.yml` 拒绝。
-
-本地若已经 checkout 过旧的 `main`，Promote 之后可能无法快进，对齐 `origin/main` 即可。
-
-### 必需的 Secrets
-
-`promote-dev-to-main.yml` 复用 `SnowLumaNative/build-native.yml` 同一个 GitHub App。请确认 SnowLuma 仓库（或 organization）级别已经配置：
-
-- `SNOWLUMA_BOT_APP_ID` — 数字类型的 App ID。
-- `SNOWLUMA_BOT_PRIVATE_KEY` — 该 App 的 PEM 私钥。
-
-App 必须在本仓库已安装，且授予 **Contents: Read+Write**。
-
-### 本地工作流速查（维护者）
+发版步骤：
 
 ```bash
-# 推荐：一条命令走完 bump → Promote → 等 main 跟上 → 打 v* tag
-pnpm release 1.7.0
+# 1) 同步版本号（根目录 + packages/ + desktop/）
+node -e "const fs=require('fs'),p=require('path');const v='X.Y.Z';const files=['package.json',...fs.readdirSync('packages').map(d=>p.join('packages',d,'package.json')).filter(f=>fs.existsSync(f)),'desktop/package.json'];for(const f of files){const j=JSON.parse(fs.readFileSync(f,'utf8'));j.version=v;fs.writeFileSync(f,JSON.stringify(j,null,2)+'\n');}"
 
-# 只要把 main 指到 dev（三选一）
+# 2) 提交并推送
+git add -A
+git commit -m "chore(release): vX.Y.Z"
+git push
 
-# 方式 A：commit-msg 前缀
-git commit -m "chore(release): v1.7.0"     # 或 "[merge] fix: hotfix"
-git push                                    # → 触发 promote-dev-to-main
-
-# 方式 B：chore.* tag（与发布 tag 解耦）
-git tag chore.merge-20240509
-git push origin chore.merge-20240509        # → 触发 promote-dev-to-main
-
-# 方式 C：在 Actions 页面手动 Run workflow
-
-# Promote 完成后，若要自己打发布 tag
-git fetch origin
-git switch main
-git merge --ff-only origin/main             # 对不齐就 reset 到 origin/main
-git tag v1.7.0
-git push origin v1.7.0                      # → 仅触发 release.yml
+# 3) 打 tag 推送 —— 触发 release.yml 自动构建并发布
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
----
+Windows 构建会同时打包 Electron 桌面壳（`desktop/`），产出带 GUI 的安装包；Linux / arm64 只构建核心。发布页在仓库的 Releases。
+
 
 ## 还有问题？
 
